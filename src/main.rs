@@ -1,14 +1,41 @@
 // Libraries
-use std::{io::{self, Result, Write, stdout}, ops::Range};
-use rand::{self, random};
+use std::io::{self, Result, Write, stdout};
+use rand;
+use colored::Colorize;
 
-use crate::periodic_table::element;
+use crate::periodic_table::Element;
 
 // Modules
 mod periodic_table;
 fn main() -> Result<()> {
-    println!("Welcome to the periodic table memorization challange!");
-    print!("Enter a number upto which the periodic table would be practiced: ");
+    // A huge logo to grab attention
+    let logo = r#"
+ ████████ ██   ██ ███████                               
+    ██    ██   ██ ██                                    
+    ██    ███████ █████                                 
+    ██    ██   ██ ██                                    
+    ██    ██   ██ ███████                               
+                                                        
+ 
+ ██████  ███████ ██████  ██  ██████  ██████  ██  ██████ 
+ ██   ██ ██      ██   ██ ██ ██    ██ ██   ██ ██ ██      
+ ██████  █████   ██████  ██ ██    ██ ██   ██ ██ ██      
+ ██      ██      ██   ██ ██ ██    ██ ██   ██ ██ ██      
+ ██      ███████ ██   ██ ██  ██████  ██████  ██  ██████ 
+                                                        
+                                                        
+ ████████  █████  ██████  ██      ███████               
+    ██    ██   ██ ██   ██ ██      ██                    
+    ██    ███████ ██████  ██      █████                 
+    ██    ██   ██ ██   ██ ██      ██                    
+    ██    ██   ██ ██████  ███████ ███████               
+                                                        
+                                                       
+    "#;
+    println!("{}", logo);
+    println!("| Made by RayAntariksha");
+    println!("| Welcome to the periodic table challange!");
+    print!("Enter a number upto which the periodic table would be practiced >> ");
     stdout().flush()?;
     let mut input = String::new();
     io::stdin()
@@ -18,16 +45,15 @@ fn main() -> Result<()> {
     loop {
 
         let anser_type = ask_question(random_question(range_cap));
-        if anser_type == answer::Correct {
-            println!("===========CORRECT===========");
+        if anser_type == Answer::Correct {
+            println!("{}", "===================CORRECT==================".green());
         }else {
-            println!("============WRONG============");
+            println!("{}", "====================WRONG===================".red());
         }
     }
-    Ok(())
 }
 // A function that provides random question from the database.
-fn random_question(range_cap: u32) -> element{
+fn random_question(range_cap: u32) -> Element{
     let database = periodic_table::periodic_table();
     let random_number = rand::random_range(0..range_cap);
     let ques = database[random_number as usize].clone();
@@ -36,11 +62,11 @@ fn random_question(range_cap: u32) -> element{
 
 // A function that asks the question and matches the answer
 #[derive(PartialEq)]
-enum answer {
+enum Answer {
     Correct,
     Wrong
 }
-fn ask_question(ques: element) -> answer{
+fn ask_question(ques: Element) -> Answer{
     let random_que = rand::random_range(0..=1);
     let mut correct_answer = 0;
     match random_que {
@@ -56,7 +82,9 @@ fn ask_question(ques: element) -> answer{
         },
         _ => println!("Error getting question")
     }
-    let mut answer_type: answer = answer::Wrong;
+    let mut answer_type: Answer = Answer::Wrong;
+    print!(">> ");
+    stdout().flush().unwrap();
 
     let mut input = String::new();
     io::stdin()
@@ -66,7 +94,7 @@ fn ask_question(ques: element) -> answer{
 
     //Check is the anser is correct
     if input == correct_answer{
-        answer_type = answer::Correct;
+        answer_type = Answer::Correct;
     }
     return answer_type;
 }
