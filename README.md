@@ -7,7 +7,7 @@ Welcome to **ThePeriodicTable**, a lightweight, interactive CLI tool designed to
 ## 🚀 Features
 
 * **Continuous Learning:** The program runs in a loop, repeatedly asking questions to reinforce memory.
-* **Comprehensive Data:** Questions cover **Atomic Numbers** and **Valencies**.
+* **Comprehensive Data:** Questions cover **Atomic Numbers** , **Symbols** and **Valencies**.
 
 
 ## 🛠️ Installation
@@ -27,7 +27,6 @@ cd ThePeriodicTable
 
 ## 📖 How to Use
 Simply run the rust project from the terminal: 
-
 ```bash
 Cargo run
 ```
