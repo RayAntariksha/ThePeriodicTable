@@ -28,7 +28,7 @@ cd ThePeriodicTable
 ## 📖 How to Use
 Simply run the rust project from the terminal: 
 ```bash
-Cargo run
+cargo run
 ```
 To exit the program at any time, press `Ctrl + C`.
 
